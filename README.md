@@ -1,17 +1,26 @@
-# RealizmModz Minecraft Mods
+# RealizmModz — Smart Survival
 
-## Smart Survival (NeoForge 1.21.1)
+Minecraft Java 1.21.1 / NeoForge 21.1 / Java 21
 
-A small, server-friendly quality-of-life mod. **First implemented feature:** configurable tool durability protection: block breaking is cancelled when the held damageable tool reaches the configured remaining-durability threshold. Creative-mode players are exempt.
+## Features (development)
 
-### Build
-Requires Java 21 and Gradle 8.10.2. Run `gradle build` and find the JAR in `build/libs/`. GitHub Actions also attempts a build on every push and uploads the JAR if successful.
+- **Tool protection:** Cancels block breaks with damageable tools at or below the configured remaining durability. Includes a localized action-bar warning.
+- **Sneak vein mining (new, experimental):** Sneak while breaking a vanilla ore to mine adjacent blocks of the *same* ore type, including diagonals, with a configurable cap (default 16 blocks). Uses player break logic for drops and tool wear; does not intentionally load distant chunks.
+- **Server-side configuration:** `config/smartsurvival-common.toml`.
 
-### Configuration
-On first load, edit `config/smartsurvival-common.toml`: `protectTools` and `minimumDurability`.
+Vein mining is **not yet gameplay-tested**. Do not use on important worlds without a backup.
 
-### Status
-Initial development snapshot, **not yet verified in Minecraft**. Inventory sorting, vein mining, and tree felling are planned, not implemented. Please test on a backed-up world before using on a server.
+## Build
 
-### Distribution
-Public source and mod builds; Patreon may support development but access to Minecraft mods must comply with Minecraft's current commercial rules.
+Install Java 21 and Gradle 8.10.2, then run `gradle build`. The JAR will appear in `build/libs/`. GitHub Actions builds on pushes and provides a downloadable workflow artifact when successful.
+
+## Roadmap
+
+- Verify vein mining in single-player and on dedicated servers.
+- Add configurable tree felling with safeguards.
+- Add inventory organization.
+- Add automated test coverage and release packaging.
+
+## Distribution
+
+Public mod and source; Patreon support should follow Minecraft's commercial usage guidelines. No paid mod access is promised.

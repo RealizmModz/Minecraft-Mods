@@ -6,6 +6,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     permissions:
       contents: read
     steps:
@@ -17,8 +18,26 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
-      - name: Build
-        run: gradle --no-daemon build
+      - name: Build and verify
+        run: |
+          gradle --no-daemon clean build
+          python3 - <<'PY'
+          import glob, zipfile
+          jars = [p for p in glob.glob("build/libs/*.jar") if not p.endswith("-sources.jar")]
+          assert len(jars) == 1, f"Expected one mod JAR; found {jars}"
+          with zipfile.ZipFile(jars[0]) as z:
+              names = set(z.namelist())
+              required = {
+                  "META-INF/neoforge.mods.toml",
+                  "com/realizmmodz/smartsurvival/SmartSurvival.class",
+                  "com/realizmmodz/smartsurvival/ToolProtection.class",
+                  "com/realizmmodz/smartsurvival/VeinMining.class",
+                  "com/realizmmodz/smartsurvival/TreeFelling.class",
+                  "assets/smartsurvival/lang/en_us.json",
+              }
+              assert required <= names, f"Missing JAR entries: {required - names}"
+          print("Validated mod JAR:", jars[0])
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: smart-survival-jar

@@ -6,7 +6,7 @@ Minecraft Java 1.21.1 / NeoForge 21.1 / Java 21
 
 - **Tool protection:** Cancels block breaks with damageable tools at or below the configured remaining durability. Includes a localized action-bar warning.
 - **Sneak vein mining (new, experimental):** Sneak while breaking a vanilla ore to mine adjacent blocks of the *same* ore type, including diagonals, with a configurable cap (default 16 blocks). Uses player break logic for drops and tool wear; does not intentionally load distant chunks.
-- **Server-side configuration:** `config/smartsurvival-common.toml`.
+- **Tree felling (experimental):** Sneak while chopping a log near leaves to remove connected matching logs above it (default cap 32). Built structures without nearby leaves are ignored.\n- **Server-side configuration:** `config/smartsurvival-common.toml`.
 
 Vein mining is **not yet gameplay-tested**. Do not use on important worlds without a backup.
 
@@ -17,7 +17,7 @@ Install Java 21 and Gradle 8.10.2, then run `gradle build`. The JAR will appear 
 ## Roadmap
 
 - Verify vein mining in single-player and on dedicated servers.
-- Add configurable tree felling with safeguards.
+- Gameplay-test tree felling in single-player and on dedicated servers.
 - Add inventory organization.
 - Add automated test coverage and release packaging.
 

@@ -24,3 +24,11 @@ Install Java 21 and Gradle 8.10.2, then run `gradle build`. The JAR will appear 
 ## Distribution
 
 Public mod and source; Patreon support should follow Minecraft's commercial usage guidelines. No paid mod access is promised.
+
+## CI artifacts and releases
+
+The main-branch build has passed compilation and JAR-content checks. Download a development JAR from the latest successful [GitHub Actions build](../../actions/workflows/build.yml) under **Artifacts** (sign-in may be required).
+
+The release workflow publishes a **prerelease** when a maintainer pushes a `v*` tag. Do not tag a stable version until the [manual QA checklist](docs/TEST_PLAN.md) is completed. Release notes are in [RELEASE_NOTES.md](RELEASE_NOTES.md).
+
+**Important:** CI validates compilation and JAR contents, not real Minecraft gameplay. This project has not yet passed in-game QA.
